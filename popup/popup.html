@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonaLens Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">
+        <span class="logo-icon">🔭</span>
+        <span class="logo-text">PersonaLens</span>
+      </div>
+      <span class="popup-version">v1.0</span>
+    </div>
+
+    <!-- Onboarding Banner (first launch) -->
+    <div class="onboarding-banner" id="onboarding-banner" style="display: none;">
+      <div class="onboarding-icon">✨</div>
+      <div class="onboarding-text">Choose your AI provider to get started</div>
+    </div>
+
+    <!-- Provider Selection -->
+    <div class="section">
+      <div class="section-title">Select Provider</div>
+      <div class="provider-grid" id="provider-grid">
+        <!-- Populated by popup.js -->
+      </div>
+    </div>
+
+    <!-- Model Selection -->
+    <div class="section">
+      <div class="section-title">Model</div>
+      <select id="model-select" class="select-input">
+        <option value="">Select a provider first</option>
+      </select>
+    </div>
+
+    <!-- API Key -->
+    <div class="section" id="apikey-section" style="display: none;">
+      <div class="section-title">API Key</div>
+      <div class="input-row">
+        <input type="password" id="apikey-input" class="text-input" placeholder="Enter API key...">
+        <button class="icon-btn" id="toggle-key" title="Show/hide key">👁</button>
+      </div>
+    </div>
+
+    <!-- Ollama URL -->
+    <div class="section" id="ollama-section" style="display: none;">
+      <div class="section-title">Ollama URL</div>
+      <input type="text" id="ollama-url" class="text-input" placeholder="http://localhost:11434">
+    </div>
+
+    <!-- Scroll Depth -->
+    <div class="section">
+      <div class="section-title">Scroll Depth</div>
+      <div class="radio-group" id="scroll-depth">
+        <label class="radio-option">
+          <input type="radio" name="scrollDepth" value="light">
+          <span class="radio-label">Light</span>
+          <span class="radio-desc">~30 posts, fast</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="scrollDepth" value="normal" checked>
+          <span class="radio-label">Normal</span>
+          <span class="radio-desc">~60 posts, balanced</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="scrollDepth" value="deep">
+          <span class="radio-label">Deep</span>
+          <span class="radio-desc">~120 posts, thorough</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Connection Status -->
+    <div class="section" id="connection-section">
+      <div class="connection-status" id="connection-status" style="display: none;"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="test-btn">Test Connection</button>
+        <button class="btn btn-primary" id="save-btn">Save Settings</button>
+      </div>
+    </div>
+
+    <!-- Saved Confirmation -->
+    <div class="save-toast" id="save-toast" style="display: none;">
+      <span>✅ Settings saved</span>
+    </div>
+
+    <!-- History -->
+    <div class="section section-history">
+      <div class="section-title">Recent Analyses</div>
+      <div class="history-list" id="history-list">
+        <div class="history-empty">No analyses yet</div>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      🎯 For fun only. Results are not scientific.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
