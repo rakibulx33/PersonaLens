@@ -3,7 +3,7 @@
   "name": "PersonaLens",
   "version": "1.0",
   "description": "Discover anyone's MBTI personality from their public social media — for fun!",
-  "permissions": ["activeTab", "storage", "scripting"],
+  "permissions": ["activeTab", "storage", "scripting", "tabs"],
   "host_permissions": [
     "https://twitter.com/*",
     "https://x.com/*",

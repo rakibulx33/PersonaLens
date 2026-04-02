@@ -1,5 +1,6 @@
 // PersonaLens — Popup Settings Controller
 // Manages provider selection, model dropdown, API key, test connection, and history.
+// Also handles "Analyze This Page" via chrome.scripting.executeScript.
 
 const PROVIDERS = {
   ollama: {
@@ -121,6 +122,95 @@ function attachListeners() {
 
   // Test connection
   document.getElementById('test-btn').addEventListener('click', testConnection);
+
+  // Analyze This Page — the main CTA
+  document.getElementById('analyze-btn').addEventListener('click', analyzeCurrentPage);
+}
+
+// ═════════════════════════════════════════════════════
+// ─── ANALYZE THIS PAGE (programmatic injection) ─────
+// ═════════════════════════════════════════════════════
+async function analyzeCurrentPage() {
+  const btn = document.getElementById('analyze-btn');
+  const hint = document.getElementById('analyze-hint');
+
+  // Check if provider is configured
+  const settings = await chrome.storage.sync.get(['provider']);
+  if (!settings.provider) {
+    hint.textContent = '⚠️ Set up an AI provider first, then save settings';
+    hint.className = 'analyze-hint error';
+    return;
+  }
+
+  btn.classList.add('analyzing');
+  btn.querySelector('.analyze-text').textContent = 'Injecting...';
+  hint.textContent = '';
+  hint.className = 'analyze-hint';
+
+  try {
+    // Get the active tab
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+
+    if (!tab) {
+      hint.textContent = '⚠️ No active tab found';
+      hint.className = 'analyze-hint error';
+      btn.classList.remove('analyzing');
+      btn.querySelector('.analyze-text').textContent = 'Analyze This Page';
+      return;
+    }
+
+    // Check if URL is a supported social media site
+    const supported = [
+      'twitter.com', 'x.com', 'instagram.com',
+      'facebook.com', 'reddit.com', 'linkedin.com'
+    ];
+    const url = tab.url || '';
+    const isSupported = supported.some(s => url.includes(s));
+
+    if (!isSupported) {
+      hint.textContent = '⚠️ Navigate to Twitter, Reddit, Instagram, LinkedIn, or Facebook first';
+      hint.className = 'analyze-hint error';
+      btn.classList.remove('analyzing');
+      btn.querySelector('.analyze-text').textContent = 'Analyze This Page';
+      return;
+    }
+
+    // Step 1: Inject CSS
+    await chrome.scripting.insertCSS({
+      target: { tabId: tab.id },
+      files: ['ui/overlay.css']
+    });
+
+    // Step 2: Inject all content scripts in order
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: [
+        'scrapers/index.js',
+        'scrapers/twitter.js',
+        'scrapers/reddit.js',
+        'scrapers/instagram.js',
+        'scrapers/linkedin.js',
+        'scrapers/facebook.js',
+        'ui/scrollLoader.js',
+        'ui/overlay.js',
+        'content.js'
+      ]
+    });
+
+    hint.textContent = '✅ Scripts injected! Check the page for the 🔭 button.';
+    hint.className = 'analyze-hint success';
+
+    // Close popup after a brief delay so user sees the page
+    setTimeout(() => window.close(), 800);
+
+  } catch (err) {
+    console.error('[PersonaLens] Injection error:', err);
+    hint.textContent = '⚠️ ' + (err.message || 'Failed to inject. Refresh the page and try again.');
+    hint.className = 'analyze-hint error';
+  }
+
+  btn.classList.remove('analyzing');
+  btn.querySelector('.analyze-text').textContent = 'Analyze This Page';
 }
 
 // ─── Save Settings ───────────────────────────────────

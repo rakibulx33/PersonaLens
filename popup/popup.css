@@ -60,6 +60,67 @@ body {
   font-weight: 600;
 }
 
+/* ─── Analyze Hero Button ────────────────────────────── */
+.analyze-hero {
+  padding: 16px 18px !important;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, rgba(201,168,76,0.01) 100%);
+}
+
+.btn-analyze {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #c9a84c 0%, #b8952f 100%);
+  border: none;
+  border-radius: 12px;
+  color: #0d0d0f;
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-analyze:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+  background: linear-gradient(135deg, #d4b45a 0%, #c9a84c 100%);
+}
+
+.btn-analyze:active {
+  transform: translateY(0);
+}
+
+.btn-analyze .analyze-icon {
+  font-size: 18px;
+}
+
+.btn-analyze.analyzing {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.analyze-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #7a7870;
+}
+
+.analyze-hint.success {
+  color: #4ade80;
+}
+
+.analyze-hint.error {
+  color: #f87171;
+}
+
 /* ─── Onboarding ─────────────────────────────────────── */
 .onboarding-banner {
   display: flex;
