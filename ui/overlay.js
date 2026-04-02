@@ -51,18 +51,27 @@ function showLoadingOverlay(text) {
         <div class="pl-pulse-dot"></div>
         <div class="pl-pulse-dot"></div>
       </div>
-      <button class="pl-cancel-btn" id="pl-cancel-btn">Cancel</button>
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button class="pl-cancel-btn" id="pl-stop-btn" style="flex:1;background:#3a3a42;color:#eee;">Stop Scroll</button>
+        <button class="pl-cancel-btn" id="pl-cancel-btn" style="flex:1;">Cancel</button>
+      </div>
     </div>
   `;
   document.body.appendChild(el);
 
   document.getElementById('pl-loading-close').onclick = () => {
     cancelScroll();
+    window._plAnalysisCancelled = true;
     removeOverlay();
     showFab();
   };
+  document.getElementById('pl-stop-btn').onclick = () => {
+    cancelScroll();
+    document.getElementById('pl-stop-btn').style.display = 'none';
+  };
   document.getElementById('pl-cancel-btn').onclick = () => {
     cancelScroll();
+    window._plAnalysisCancelled = true;
     removeOverlay();
     showFab();
   };
@@ -71,6 +80,12 @@ function showLoadingOverlay(text) {
 function updateLoadingText(text) {
   const el = document.getElementById('pl-loading-text');
   if (el) el.textContent = text;
+  
+  // Hide stop scroll button if we moved past the scrolling phase
+  if (text !== 'Scrolling to load posts...' && !text.includes('Auto-scrolling') && !text.includes('Loading posts')) {
+    const stopBtn = document.getElementById('pl-stop-btn');
+    if (stopBtn) stopBtn.style.display = 'none';
+  }
 }
 
 function updateProgress(pct, label) {

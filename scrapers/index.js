@@ -1,15 +1,15 @@
 // PersonaLens — Platform Auto-Detect & Scrape Router
 
-function detectAndScrape() {
+function detectAndScrape(maxPosts = 60) {
   const url = window.location.href;
   let data = null;
 
   try {
-    if (url.includes('twitter.com') || url.includes('x.com')) data = scrapeTwitter();
-    else if (url.includes('instagram.com')) data = scrapeInstagram();
-    else if (url.includes('reddit.com')) data = scrapeReddit();
-    else if (url.includes('linkedin.com')) data = scrapeLinkedIn();
-    else if (url.includes('facebook.com')) data = scrapeFacebook();
+    if (url.includes('twitter.com') || url.includes('x.com')) data = scrapeTwitter(maxPosts);
+    else if (url.includes('instagram.com')) data = scrapeInstagram(maxPosts);
+    else if (url.includes('reddit.com')) data = scrapeReddit(maxPosts);
+    else if (url.includes('linkedin.com')) data = scrapeLinkedIn(maxPosts);
+    else if (url.includes('facebook.com')) data = scrapeFacebook(maxPosts);
   } catch (e) {
     console.error('[PersonaLens] Scraper error:', e);
   }

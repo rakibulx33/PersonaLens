@@ -1,7 +1,7 @@
 // PersonaLens — Reddit DOM Scraper
 // Handles old reddit, new reddit, and sh.reddit redesign
 
-function scrapeReddit() {
+function scrapeReddit(maxPosts = 60) {
   return {
     platform: 'Reddit',
     name: qFirst(
@@ -23,7 +23,7 @@ function scrapeReddit() {
       '#profile--id-card--highlight-tooltip--karma',
       'span[data-testid="karma"]'
     ),
-    posts: qAllMulti(30,
+    posts: qAllMulti(maxPosts,
       // New Reddit / sh.reddit
       'shreddit-post [slot="title"]',
       'shreddit-post [slot="text-body"]',
@@ -42,7 +42,7 @@ function scrapeReddit() {
       '.usertext-body p',
       '.md p'
     ),
-    comments: qAllMulti(25,
+    comments: qAllMulti(Math.max(10, Math.floor(maxPosts * 0.8)),
       // New Reddit
       'shreddit-comment p',
       'shreddit-comment [slot="comment"]',

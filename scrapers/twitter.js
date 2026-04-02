@@ -1,7 +1,7 @@
 // PersonaLens — Twitter/X DOM Scraper
 // Uses multiple fallback selectors to handle Twitter's dynamic DOM
 
-function scrapeTwitter() {
+function scrapeTwitter(maxPosts = 60) {
   return {
     platform: 'Twitter/X',
     name: qFirst(
@@ -30,7 +30,7 @@ function scrapeTwitter() {
       '[href*="followers"] span'
     ),
     joinDate: q('[data-testid="UserJoinDate"]'),
-    posts: qAllMulti(40,
+    posts: qAllMulti(maxPosts,
       '[data-testid="tweetText"]',
       'article div[lang]',
       'article [data-testid="tweetText"] span',

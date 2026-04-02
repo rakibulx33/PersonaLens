@@ -27,7 +27,7 @@ async function loadMoreContent(options = {}) {
       onProgress({
         round: i + 1,
         total: maxScrolls,
-        label: `Loading posts... ${i + 1}/${maxScrolls}`
+        label: maxScrolls > 100 ? `Auto-scrolling... (${i + 1})` : `Loading posts... ${i + 1}/${maxScrolls}`
       });
     }
 
@@ -52,7 +52,7 @@ async function loadMoreContent(options = {}) {
 // ─── Platform-specific loading ───────────────────────
 async function loadPlatformContent(platform, onProgress) {
   const settings = await chrome.storage.sync.get(['scrollDepth']);
-  const depthMap = { light: 3, normal: 5, deep: 10 };
+  const depthMap = { light: 3, normal: 5, deep: 10, infinite: 1000 };
   const maxScrolls = depthMap[settings.scrollDepth] || 5;
 
   switch (platform) {
@@ -76,7 +76,7 @@ async function loadPlatformContent(platform, onProgress) {
       break;
 
     case 'instagram':
-      await loadMoreContent({ maxScrolls: Math.min(maxScrolls, 6), scrollDelay: 2000, onProgress });
+      await loadMoreContent({ maxScrolls: settings.scrollDepth === 'infinite' ? maxScrolls : Math.min(maxScrolls, 6), scrollDelay: 2000, onProgress });
       break;
 
     case 'linkedin':

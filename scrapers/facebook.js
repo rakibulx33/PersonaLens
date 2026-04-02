@@ -1,6 +1,6 @@
 // PersonaLens — Facebook DOM Scraper
 
-function scrapeFacebook() {
+function scrapeFacebook(maxPosts = 60) {
   return {
     platform: 'Facebook',
     name: qFirst(
@@ -18,7 +18,7 @@ function scrapeFacebook() {
       '[class*="profile_intro"] span',
       'div[data-pagelet*="ProfileTilesFeed"] span'
     ),
-    posts: qAllMulti(25,
+    posts: qAllMulti(maxPosts,
       '[data-ad-rendering-role="story_message"]',
       '[data-testid="post_message"]',
       '[data-ad-comet-preview="message"]',

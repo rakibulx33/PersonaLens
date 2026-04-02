@@ -1,6 +1,6 @@
 // PersonaLens — LinkedIn DOM Scraper
 
-function scrapeLinkedIn() {
+function scrapeLinkedIn(maxPosts = 60) {
   return {
     platform: 'LinkedIn',
     name: qFirst(
@@ -30,7 +30,7 @@ function scrapeLinkedIn() {
       '[class*="experience"] span[aria-hidden="true"]',
       '#experience ~ div span[aria-hidden="true"]'
     ),
-    posts: qAllMulti(20,
+    posts: qAllMulti(maxPosts,
       '.feed-shared-text',
       '.feed-shared-update-v2__description',
       '.feed-shared-inline-show-more-text span',

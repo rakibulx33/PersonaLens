@@ -108,6 +108,7 @@
 
   // ─── Main Analysis Flow ────────────────────────────
   async function runAnalysis() {
+    window._plAnalysisCancelled = false;
     console.log('[PersonaLens] Analysis started');
 
     const platform = detectPlatform();
@@ -125,18 +126,33 @@
     try {
       await loadPlatformContent(platform, (progress) => {
         updateLoadingText(progress.label);
-        const pct = Math.round((progress.round / progress.total) * 60);
-        updateProgress(pct, `Round ${progress.round}/${progress.total}`);
+        let pct;
+        if (progress.total > 100) {
+          pct = Math.min(60, progress.round * 2);
+          updateProgress(pct, `Auto-scrolling...`);
+        } else {
+          pct = Math.round((progress.round / progress.total) * 60);
+          updateProgress(pct, `Round ${progress.round}/${progress.total}`);
+        }
       });
     } catch (e) {
       console.warn('[PersonaLens] Scroll error (non-fatal):', e);
+    }
+
+    if (window._plAnalysisCancelled) {
+      console.log('[PersonaLens] Analysis cancelled by user.');
+      return;
     }
 
     // Step 3: Scrape all loaded content
     updateLoadingText('Reading content...');
     updateProgress(65, 'Extracting data...');
 
-    const data = detectAndScrape();
+    const settings = await chrome.storage.sync.get(['scrollDepth']);
+    const depthMap = { light: 30, normal: 60, deep: 120, infinite: 9999 };
+    const maxPosts = depthMap[settings.scrollDepth] || 60;
+
+    const data = detectAndScrape(maxPosts);
     console.log('[PersonaLens] Scraped data:', data);
 
     if (!data) {

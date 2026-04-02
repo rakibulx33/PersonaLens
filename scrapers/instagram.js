@@ -1,7 +1,7 @@
 // PersonaLens — Instagram DOM Scraper
 // Instagram changes classes constantly — use structural selectors
 
-function scrapeInstagram() {
+function scrapeInstagram(maxPosts = 60) {
   return {
     platform: 'Instagram',
     name: qFirst(
@@ -24,7 +24,7 @@ function scrapeInstagram() {
       'a[href$="/followers/"] span',
       'ul li:nth-child(2) span span'
     ),
-    posts: qAllMulti(25,
+    posts: qAllMulti(maxPosts,
       '._a9zs',
       '[class*="caption"]',
       'article span[dir="auto"]',
