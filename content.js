@@ -229,7 +229,7 @@
   setTimeout(tryInject, 3000);
   setTimeout(tryInject, 5000);
 
-  // Re-inject if SPA navigation happens (Twitter/X, Instagram)
+  // Re-inject if SPA navigation happens (Facebook)
   let lastUrl = window.location.href;
   const observerTarget = document.body || document.documentElement;
   if (observerTarget) {

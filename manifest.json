@@ -5,16 +5,8 @@
   "description": "Discover anyone's MBTI personality from their public social media — for fun!",
   "permissions": ["activeTab", "storage", "scripting", "tabs"],
   "host_permissions": [
-    "https://twitter.com/*",
-    "https://x.com/*",
-    "https://www.instagram.com/*",
-    "https://instagram.com/*",
     "https://www.facebook.com/*",
     "https://facebook.com/*",
-    "https://www.reddit.com/*",
-    "https://reddit.com/*",
-    "https://www.linkedin.com/*",
-    "https://linkedin.com/*",
     "https://api.anthropic.com/*",
     "https://api.openai.com/*",
     "https://generativelanguage.googleapis.com/*",
@@ -24,23 +16,11 @@
   ],
   "content_scripts": [{
     "matches": [
-      "https://twitter.com/*",
-      "https://x.com/*",
-      "https://www.instagram.com/*",
-      "https://instagram.com/*",
       "https://www.facebook.com/*",
-      "https://facebook.com/*",
-      "https://www.reddit.com/*",
-      "https://reddit.com/*",
-      "https://www.linkedin.com/*",
-      "https://linkedin.com/*"
+      "https://facebook.com/*"
     ],
     "js": [
       "scrapers/index.js",
-      "scrapers/twitter.js",
-      "scrapers/reddit.js",
-      "scrapers/instagram.js",
-      "scrapers/linkedin.js",
       "scrapers/facebook.js",
       "ui/scrollLoader.js",
       "ui/overlay.js",

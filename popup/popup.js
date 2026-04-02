@@ -161,14 +161,13 @@ async function analyzeCurrentPage() {
 
     // Check if URL is a supported social media site
     const supported = [
-      'twitter.com', 'x.com', 'instagram.com',
-      'facebook.com', 'reddit.com', 'linkedin.com'
+      'facebook.com'
     ];
     const url = tab.url || '';
     const isSupported = supported.some(s => url.includes(s));
 
     if (!isSupported) {
-      hint.textContent = '⚠️ Navigate to Twitter, Reddit, Instagram, LinkedIn, or Facebook first';
+      hint.textContent = '⚠️ Navigate to Facebook first';
       hint.className = 'analyze-hint error';
       btn.classList.remove('analyzing');
       btn.querySelector('.analyze-text').textContent = 'Analyze This Page';
@@ -186,10 +185,6 @@ async function analyzeCurrentPage() {
       target: { tabId: tab.id },
       files: [
         'scrapers/index.js',
-        'scrapers/twitter.js',
-        'scrapers/reddit.js',
-        'scrapers/instagram.js',
-        'scrapers/linkedin.js',
         'scrapers/facebook.js',
         'ui/scrollLoader.js',
         'ui/overlay.js',

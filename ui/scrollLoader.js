@@ -56,39 +56,6 @@ async function loadPlatformContent(platform, onProgress) {
   const maxScrolls = depthMap[settings.scrollDepth] || 5;
 
   switch (platform) {
-    case 'twitter':
-      await loadMoreContent({ maxScrolls, scrollDelay: 1500, onProgress });
-      break;
-
-    case 'reddit':
-      await loadMoreContent({ maxScrolls, scrollDelay: 1500, onProgress });
-      // Click "load more" buttons
-      try {
-        const loadMoreBtns = document.querySelectorAll(
-          'button[id*="load-more"], .morecomments a, [data-testid="load-more"]'
-        );
-        for (const btn of loadMoreBtns) {
-          if (_plScrollCancelled) break;
-          btn.click();
-          await _plSleep(800);
-        }
-      } catch {}
-      break;
-
-    case 'instagram':
-      await loadMoreContent({ maxScrolls: settings.scrollDepth === 'infinite' ? maxScrolls : Math.min(maxScrolls, 6), scrollDelay: 2000, onProgress });
-      break;
-
-    case 'linkedin':
-      await loadMoreContent({ maxScrolls, scrollDelay: 1500, onProgress });
-      try {
-        document.querySelectorAll(
-          'button.inline-show-more-text__button, [aria-label="Show more"]'
-        ).forEach(btn => btn.click());
-        await _plSleep(800);
-      } catch {}
-      break;
-
     case 'facebook':
       await loadMoreContent({ maxScrolls, scrollDelay: 1500, onProgress });
       try {

@@ -5,11 +5,7 @@ function detectAndScrape(maxPosts = 60) {
   let data = null;
 
   try {
-    if (url.includes('twitter.com') || url.includes('x.com')) data = scrapeTwitter(maxPosts);
-    else if (url.includes('instagram.com')) data = scrapeInstagram(maxPosts);
-    else if (url.includes('reddit.com')) data = scrapeReddit(maxPosts);
-    else if (url.includes('linkedin.com')) data = scrapeLinkedIn(maxPosts);
-    else if (url.includes('facebook.com')) data = scrapeFacebook(maxPosts);
+    if (url.includes('facebook.com')) data = scrapeFacebook(maxPosts);
   } catch (e) {
     console.error('[PersonaLens] Scraper error:', e);
   }
@@ -41,10 +37,6 @@ function detectAndScrape(maxPosts = 60) {
 
 function detectPlatform() {
   const url = window.location.href;
-  if (url.includes('twitter.com') || url.includes('x.com')) return 'twitter';
-  if (url.includes('instagram.com')) return 'instagram';
-  if (url.includes('reddit.com')) return 'reddit';
-  if (url.includes('linkedin.com')) return 'linkedin';
   if (url.includes('facebook.com')) return 'facebook';
   return null;
 }
