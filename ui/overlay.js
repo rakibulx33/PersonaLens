@@ -1,5 +1,6 @@
-// PersonaLens — Overlay UI Controller
-// Renders the floating MBTI result card, loading states, and error messages.
+// PersonaLens — Overlay UI Controller (Accuracy-Enhanced)
+// Renders the floating MBTI result card with verification badges,
+// alternative types, data quality indicators, and evidence.
 
 const MBTI_LABELS = {
   INTJ: 'The Architect', INTP: 'The Logician', ENTJ: 'The Commander', ENTP: 'The Debater',
@@ -138,16 +139,36 @@ function showError(message) {
   };
 }
 
-// ─── Result Overlay ──────────────────────────────────
+// ─── Result Overlay (Accuracy-Enhanced) ──────────────
 function showOverlay(result, providerInfo) {
   removeOverlay();
 
   const label = MBTI_LABELS[result.mbti] || 'Personality Type';
-  const qualityClass = {
-    rich: 'pl-quality-rich',
-    moderate: 'pl-quality-moderate',
-    limited: 'pl-quality-limited'
-  }[result.data_quality] || 'pl-quality-moderate';
+
+  // Data quality badge
+  const wordCount = result.word_count || 0;
+  let qualityIcon, qualityText, qualityClass;
+  if (result.data_quality === 'rich' || wordCount > 500) {
+    qualityIcon = '🟢';
+    qualityText = 'Rich data';
+    qualityClass = 'pl-quality-rich';
+  } else if (result.data_quality === 'moderate' || wordCount > 150) {
+    qualityIcon = '🟡';
+    qualityText = 'Moderate data';
+    qualityClass = 'pl-quality-moderate';
+  } else {
+    qualityIcon = '🔴';
+    qualityText = 'Limited data';
+    qualityClass = 'pl-quality-limited';
+  }
+
+  // Verification badge
+  const verifiedBadge = result.verified
+    ? '<span class="pl-verified-badge pl-verified-yes">✓ Dual verified</span>'
+    : '<span class="pl-verified-badge pl-verified-no">⚠ Single pass</span>';
+
+  // Confidence bar width
+  const confPct = Math.min(100, Math.max(0, result.confidence || 0));
 
   const dims = result.scores || {};
   const dimHTML = ['EI', 'NS', 'TF', 'JP'].map(key => {
@@ -179,6 +200,22 @@ function showOverlay(result, providerInfo) {
     ? `⚡ ${providerInfo.provider || ''} · ${providerInfo.model || ''}`
     : '';
 
+  // Alternative type section
+  const altType = result.alternative_type;
+  const altReason = result.alternative_reason || result.verification_note || '';
+  const altHTML = altType ? `
+    <div class="pl-section pl-alt-section">
+      <div class="pl-alt-type">
+        <span class="pl-alt-label">Could also be:</span>
+        <span class="pl-alt-mbti">${altType}</span>
+      </div>
+      ${altReason ? `<div class="pl-alt-reason">${altReason}</div>` : ''}
+    </div>` : '';
+
+  // Scan count note
+  const scanCount = result.analysisCount || 1;
+  const scanNote = scanCount > 1 ? `· ${scanCount}${scanCount === 2 ? 'nd' : scanCount === 3 ? 'rd' : 'th'} scan` : '';
+
   const el = document.createElement('div');
   el.id = 'personalens-overlay';
   el.innerHTML = `
@@ -192,10 +229,15 @@ function showOverlay(result, providerInfo) {
     <div class="pl-mbti-section">
       <div class="pl-mbti-type">${result.mbti || '????'}</div>
       <div class="pl-mbti-label">${label}</div>
-      <div class="pl-confidence">
-        🎯 ${result.confidence || '?'}% confidence
-        <span class="pl-quality-badge ${qualityClass}">${result.data_quality || 'unknown'}</span>
+      <div class="pl-confidence-wrap">
+        <div class="pl-confidence-bar-bg">
+          <div class="pl-confidence-bar-fill" style="width: 0%" data-target="${confPct}"></div>
+        </div>
+        <div class="pl-confidence-text">
+          🎯 ${result.confidence || '?'}% confidence
+        </div>
       </div>
+      ${verifiedBadge}
     </div>
 
     <div class="pl-dimensions">${dimHTML}</div>
@@ -204,6 +246,14 @@ function showOverlay(result, providerInfo) {
       <div class="pl-section-title">Summary</div>
       <div class="pl-summary">${result.summary || ''}</div>
     </div>
+
+    ${evidenceHTML ? `
+    <div class="pl-section">
+      <div class="pl-section-title">Evidence</div>
+      <ul class="pl-evidence-list">${evidenceHTML}</ul>
+    </div>` : ''}
+
+    ${altHTML}
 
     ${result.famous_match ? `
     <div class="pl-section">
@@ -232,29 +282,29 @@ function showOverlay(result, providerInfo) {
       <div class="pl-tags">${blindHTML}</div>
     </div>` : ''}
 
-    ${evidenceHTML ? `
-    <div class="pl-section">
-      <div class="pl-section-title">Evidence</div>
-      <ul class="pl-evidence-list">${evidenceHTML}</ul>
-    </div>` : ''}
-
     <div class="pl-footer">
+      <div class="pl-footer-provider">
+        <span class="pl-quality-badge ${qualityClass}">${qualityIcon} ${qualityText}</span>
+        · ${wordCount} words ${scanNote}
+      </div>
       <div class="pl-footer-provider">
         <span class="pl-bolt">⚡</span> ${providerLabel}
       </div>
-      <div class="pl-disclaimer">For fun only</div>
     </div>
+    <div class="pl-footer-disclaimer">For fun only · not clinical</div>
   `;
   document.body.appendChild(el);
 
   document.getElementById('pl-result-close').onclick = () => { removeOverlay(); showFab(); };
 
-  // Animate dimension bars
+  // Animate dimension bars + confidence bar
   requestAnimationFrame(() => {
     setTimeout(() => {
       el.querySelectorAll('.pl-dim-bar-fill').forEach(bar => {
         bar.style.width = bar.dataset.target + '%';
       });
+      const confBar = el.querySelector('.pl-confidence-bar-fill');
+      if (confBar) confBar.style.width = confBar.dataset.target + '%';
     }, 100);
   });
 }

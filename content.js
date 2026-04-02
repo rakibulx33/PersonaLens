@@ -7,6 +7,14 @@
 
   console.log('[PersonaLens] Content script loaded on:', window.location.href);
 
+  // ─── Listen for progress updates from background ────
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.type === 'ANALYSIS_PROGRESS') {
+      updateLoadingText(msg.text);
+      if (msg.pct) updateProgress(msg.pct, msg.text);
+    }
+  });
+
   // Prevent double-injection
   if (window.__personalensLoaded) {
     console.log('[PersonaLens] Already loaded, skipping.');
@@ -173,9 +181,9 @@
       return;
     }
 
-    // Step 5: Send to background for AI analysis
-    updateLoadingText('Analyzing personality with AI...');
-    updateProgress(80, 'Waiting for AI response...');
+    // Step 5: Send to background for AI analysis (dual analysis)
+    updateLoadingText('Starting dual AI analysis...');
+    updateProgress(68, 'Sending to AI...');
 
     chrome.runtime.sendMessage(
       { type: 'ANALYZE', payload: data },

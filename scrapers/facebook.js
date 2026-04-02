@@ -1,4 +1,5 @@
 // PersonaLens — Facebook DOM Scraper
+// Separates comments from posts for weighted analysis
 
 function scrapeFacebook(maxPosts = 60) {
   return {
@@ -26,6 +27,15 @@ function scrapeFacebook(maxPosts = 60) {
       '[dir="auto"][style*="text-align"]',
       'div[role="article"] div[dir="auto"]',
       'div[data-pagelet*="FeedUnit"] div[dir="auto"]'
+    ),
+    comments: qAllMulti(Math.max(10, Math.floor(maxPosts * 0.8)),
+      // Facebook comment selectors
+      '[role="article"] ul [dir="auto"]',
+      'div[aria-label*="comment"] div[dir="auto"]',
+      'div[aria-label*="Comment"] div[dir="auto"]',
+      'ul[class] div[dir="auto"]',
+      '[data-testid="UFI2Comment"] span',
+      'div[role="article"] div[role="article"] div[dir="auto"]'
     )
   };
 }

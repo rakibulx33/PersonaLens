@@ -1,4 +1,5 @@
 // PersonaLens — LinkedIn DOM Scraper
+// Separates comments from posts for weighted analysis
 
 function scrapeLinkedIn(maxPosts = 60) {
   return {
@@ -36,6 +37,15 @@ function scrapeLinkedIn(maxPosts = 60) {
       '.feed-shared-inline-show-more-text span',
       'span.break-words span[dir="ltr"]',
       '.update-components-text span[dir="ltr"]'
+    ),
+    comments: qAllMulti(Math.max(10, Math.floor(maxPosts * 0.8)),
+      // LinkedIn comment selectors
+      '.comments-comment-item__main-content',
+      '.comments-comment-texteditor span',
+      '[class*="comment"] span[dir="ltr"]',
+      '.feed-shared-main-content--comment span',
+      '.comments-comment-item span[dir="ltr"]',
+      'article[class*="comment"] span'
     )
   };
 }

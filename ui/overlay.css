@@ -1,6 +1,8 @@
 /* ══════════════════════════════════════════════════════
    PersonaLens — Overlay & Floating Button Styles
    Dark premium theme with gold accents
+   Accuracy-Enhanced with verification badges,
+   alternative types, and data quality indicators
    ══════════════════════════════════════════════════════ */
 
 /* ─── CSS Variables ──────────────────────────────────── */
@@ -16,6 +18,7 @@
   --pl-success:  #4ade80;
   --pl-error:    #f87171;
   --pl-warning:  #fbbf24;
+  --pl-info:     #60a5fa;
   --pl-radius:   16px;
   --pl-shadow:   0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.08);
   --pl-font:     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -73,7 +76,7 @@
   bottom: 24px;
   right: 24px;
   z-index: 999999;
-  width: 340px;
+  width: 360px;
   max-height: 85vh;
   overflow-y: auto;
   background: var(--pl-card);
@@ -171,6 +174,35 @@
   letter-spacing: 1.5px;
 }
 
+/* ─── Confidence Bar ─────────────────────────────────── */
+.pl-confidence-wrap {
+  margin-top: 14px;
+  padding: 0 10px;
+}
+
+.pl-confidence-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.pl-confidence-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--pl-accent), var(--pl-accent2));
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(201,168,76,0.3);
+}
+
+.pl-confidence-text {
+  font-size: 12px;
+  color: var(--pl-accent2);
+  font-weight: 600;
+}
+
 .pl-confidence {
   display: inline-flex;
   align-items: center;
@@ -183,6 +215,31 @@
   font-size: 12px;
   color: var(--pl-accent2);
   font-weight: 600;
+}
+
+/* ─── Verification Badge ─────────────────────────────── */
+.pl-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.pl-verified-yes {
+  background: rgba(74,222,128,0.1);
+  color: var(--pl-success);
+  border: 1px solid rgba(74,222,128,0.2);
+}
+
+.pl-verified-no {
+  background: rgba(251,191,36,0.1);
+  color: var(--pl-warning);
+  border: 1px solid rgba(251,191,36,0.2);
 }
 
 /* ─── Dimension Bars ─────────────────────────────────── */
@@ -277,6 +334,37 @@
   font-size: 16px;
 }
 
+/* ─── Alternative Type Section ───────────────────────── */
+.pl-alt-section {
+  background: rgba(96, 165, 250, 0.04);
+}
+
+.pl-alt-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pl-alt-label {
+  font-size: 12px;
+  color: var(--pl-muted);
+}
+
+.pl-alt-mbti {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--pl-info);
+}
+
+.pl-alt-reason {
+  font-size: 11px;
+  color: var(--pl-muted);
+  margin-top: 4px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
 /* ─── Tags (strengths, blind spots) ──────────────────── */
 .pl-tags {
   display: flex;
@@ -334,11 +422,13 @@
 
 /* ─── Footer ─────────────────────────────────────────── */
 .pl-footer {
-  padding: 12px 18px;
+  padding: 12px 18px 4px;
   border-top: 1px solid var(--pl-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 11px;
   color: var(--pl-muted);
 }
@@ -353,9 +443,12 @@
   color: var(--pl-accent);
 }
 
-.pl-disclaimer {
+.pl-footer-disclaimer {
+  padding: 4px 18px 12px;
   font-size: 10px;
-  opacity: 0.6;
+  color: var(--pl-muted);
+  opacity: 0.5;
+  text-align: center;
 }
 
 /* ─── Loading State ──────────────────────────────────── */
