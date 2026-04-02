@@ -149,8 +149,8 @@
     console.log('[PersonaLens] Posts:', postCount, 'Words:', wordCount);
     updatePostsFound(postCount, wordCount);
 
-    // Step 4: Validate content
-    if (wordCount < 50) {
+    // Step 4: Validate content — be lenient, AI can still work with limited data
+    if (wordCount < 20) {
       showError(
         `Not enough public content found (${wordCount} words). ` +
         'Try a profile with more visible posts or comments.'

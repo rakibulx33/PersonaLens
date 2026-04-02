@@ -3,13 +3,39 @@
 function scrapeLinkedIn() {
   return {
     platform: 'LinkedIn',
-    name: q('h1.text-heading-xlarge') || q('h1'),
-    bio: q('.text-body-medium.break-words') || q('.top-card__subline__info'),
-    headline: q('.text-body-medium.break-words'),
-    about: q('#about ~ .display-flex p') ||
-           q('section.pv-about-section p') ||
-           q('[class*="about"] span[aria-hidden="true"]'),
-    experience: qAll('.experience-item__title, [class*="experience"] span[aria-hidden="true"]', 10),
-    posts: qAll('.feed-shared-text, .feed-shared-update-v2__description', 15)
+    name: qFirst(
+      'h1.text-heading-xlarge',
+      'h1',
+      '.pv-top-card--list li',
+      '.top-card-layout__title'
+    ),
+    bio: qFirst(
+      '.text-body-medium.break-words',
+      '.top-card__subline__info',
+      '.pv-top-card--list:nth-child(2)'
+    ),
+    headline: qFirst(
+      '.text-body-medium.break-words',
+      '.top-card-layout__headline'
+    ),
+    about: qFirst(
+      '#about ~ .display-flex p',
+      '#about ~ div span[aria-hidden="true"]',
+      'section.pv-about-section p',
+      '[class*="about"] span[aria-hidden="true"]',
+      '.pv-shared-text-with-see-more span'
+    ),
+    experience: qAllMulti(10,
+      '.experience-item__title',
+      '[class*="experience"] span[aria-hidden="true"]',
+      '#experience ~ div span[aria-hidden="true"]'
+    ),
+    posts: qAllMulti(20,
+      '.feed-shared-text',
+      '.feed-shared-update-v2__description',
+      '.feed-shared-inline-show-more-text span',
+      'span.break-words span[dir="ltr"]',
+      '.update-components-text span[dir="ltr"]'
+    )
   };
 }
