@@ -216,8 +216,7 @@ async function saveSettings() {
     provider: currentProvider,
     model: document.getElementById('model-select').value,
     apiKey: document.getElementById('apikey-input').value.trim(),
-    ollamaUrl: document.getElementById('ollama-url').value.trim() || 'http://localhost:11434',
-    scrollDepth: document.querySelector('input[name="scrollDepth"]:checked')?.value || 'normal'
+    ollamaUrl: document.getElementById('ollama-url').value.trim() || 'http://localhost:11434'
   };
 
   await chrome.storage.sync.set(data);
@@ -231,7 +230,7 @@ async function saveSettings() {
 // ─── Load Settings ───────────────────────────────────
 async function loadSettings() {
   const s = await chrome.storage.sync.get([
-    'provider', 'model', 'apiKey', 'ollamaUrl', 'scrollDepth'
+    'provider', 'model', 'apiKey', 'ollamaUrl'
   ]);
 
   if (s.provider && PROVIDERS[s.provider]) {
@@ -245,10 +244,6 @@ async function loadSettings() {
     }
     if (s.ollamaUrl) {
       document.getElementById('ollama-url').value = s.ollamaUrl;
-    }
-    if (s.scrollDepth) {
-      const radio = document.querySelector(`input[name="scrollDepth"][value="${s.scrollDepth}"]`);
-      if (radio) radio.checked = true;
     }
   } else {
     // First launch

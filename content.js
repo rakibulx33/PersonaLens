@@ -156,9 +156,7 @@
     updateLoadingText('Reading content...');
     updateProgress(65, 'Extracting data...');
 
-    const settings = await chrome.storage.sync.get(['scrollDepth']);
-    const depthMap = { light: 30, normal: 60, deep: 120, infinite: 9999 };
-    const maxPosts = depthMap[settings.scrollDepth] || 60;
+    const maxPosts = 9999;
 
     const data = detectAndScrape(maxPosts);
     console.log('[PersonaLens] Scraped data:', data);

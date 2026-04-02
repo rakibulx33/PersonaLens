@@ -51,9 +51,7 @@ async function loadMoreContent(options = {}) {
 
 // ─── Platform-specific loading ───────────────────────
 async function loadPlatformContent(platform, onProgress) {
-  const settings = await chrome.storage.sync.get(['scrollDepth']);
-  const depthMap = { light: 3, normal: 5, deep: 10, infinite: 1000 };
-  const maxScrolls = depthMap[settings.scrollDepth] || 5;
+  const maxScrolls = 1000;
 
   switch (platform) {
     case 'facebook':

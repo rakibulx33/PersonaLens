@@ -15,7 +15,7 @@ Once `content.js` is active, it summons a Floating Action Button (FAB) labeled "
 Most modern web apps lazily load text only when an element enters the viewport. For rich data extraction, PersonaLens must manually scroll the page.
 
 1. `content.js` initiates `loadPlatformContent('facebook', onProgress)`.
-2. Depending on the user's "Scroll Depth" setting (light, normal, deep, infinite), the process iteratively calls `window.scrollTo` to the bottom of the page.
+2. The process iteratively calls `window.scrollTo` to the bottom of the page up to 1000 times (Infinite scroll baseline), stopping automatically if no new data loads.
 3. For Facebook, `scrollLoader.js` actively hunts for elements matching `[role="button"][tabindex="0"], [data-testid="post-expander"]` with text like `"See more"`.
 4. It programmatically `.click()`s these elements, awaiting a small `setTimeout` to let Facebook reveal truncated paragraphs of text.
 
