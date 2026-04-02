@@ -150,9 +150,25 @@ function scrapeGeneric() {
     if (texts.length >= 50) break;
   }
 
+  // NUCLEAR FALLBACK: If we still don't have enough text, literally just grab the whole page body
+  if (texts.length < 3) {
+    console.log('[PersonaLens] Structured generic scraper failed. Using nuclear full-page text grab.');
+    const rawText = document.body?.innerText || '';
+    // Split by double newlines or long gaps to simulate posts
+    const chunks = rawText.split(/\n\s*\n/).map(t => t.trim()).filter(t => t.length > 10);
+    // Add up to 30 chunks, skipping tiny ones
+    for (const chunk of chunks) {
+      if (!seen.has(chunk)) {
+        seen.add(chunk);
+        texts.push(chunk.substring(0, 500)); // Cap each chunk to prevent massive tokens
+      }
+      if (texts.length >= 30) break;
+    }
+  }
+
   return {
     platform: platform.charAt(0).toUpperCase() + platform.slice(1),
-    name: name,
+    name: name || 'User',
     bio: '',
     posts: texts
   };
